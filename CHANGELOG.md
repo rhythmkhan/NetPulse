@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2
+
+- Added an Eco setting for Dim mode. Choose **Options → Dim brightness** to restore the original level.
+- Combined network sampling and the desk clock into one update per second. The app still displays live seconds and the traffic graph.
+- Save usage about every 30 seconds, at session and date changes, and when the dashboard stops. The in-memory totals continue to update every second.
+
 ## 1.1
 
 - Made the clock the largest element in both layouts. Added seconds, a minute track and full dates in Bengali and English.

@@ -13,6 +13,12 @@ Turn an Android phone into a desk clock with a Bengali date display and a live n
 3. Open NetPulse and leave it visible. Tap the dashboard to reveal the controls. They hide after about six seconds.
 4. Choose **Rotate** for a desk stand and **Dim** for a darker room. **Close** returns the phone to normal screen behavior.
 
+### Power settings in the 1.2 source build
+
+Dim defaults to Eco. Select **Options → Dim brightness → switch to standard** for the previous brightness. Tap **Bright** for normal viewing. This adjusts only the dashboard. It does not control USB current, battery charging, hotspot or tethering.
+
+The clock and meter share one update per second. NetPulse saves totals approximately every 30 seconds, at a session or date change and when the dashboard stops. A sudden shutdown can lose the most recent unsaved readings. Battery balance depends on the power source, screen, radio signal and shared traffic. The linked 1.1 test build predates these changes.
+
 ## Dashboard
 
 | Display | What it shows |

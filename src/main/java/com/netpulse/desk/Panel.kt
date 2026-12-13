@@ -83,26 +83,33 @@ class Panel(context:Context,val m:Meter):View(context){
     private var day=""
     private var date=""
     private var second=0
+    var onSecond:()->Unit={}
+    private var lastMinute=-1L
+    fun refreshDate(){lastMinute=-1L}
     private val clockTick=object:Runnable{
         override fun run(){
             val ms=System.currentTimeMillis()
             now.time=ms
-            val tz=java.util.TimeZone.getDefault()
-            if(time12.timeZone.id!=tz.id){
-                listOf(time12,time24,seconds,period,calendar,fullDate,dayBn,dateBn).forEach{it.timeZone=tz}
+            if(lastMinute!=ms/60000){
+                lastMinute=ms/60000
+                val tz=java.util.TimeZone.getDefault()
+                if(time12.timeZone.id!=tz.id){
+                    listOf(time12,time24,seconds,period,calendar,fullDate,dayBn,dateBn).forEach{it.timeZone=tz}
+                }
+                use24=DateFormat.is24HourFormat(context)
+                hour=(if(use24)time24 else time12).format(now)
+                am=if(use24)"SEC" else period.format(now)
+                day=(if(bangla)dayBn else calendar).format(now)
+                date=(if(bangla)dateBn else fullDate).format(now)
             }
-            use24=DateFormat.is24HourFormat(context)
-            hour=(if(use24)time24 else time12).format(now)
             sec=seconds.format(now)
             second=sec.toInt()
-            am=if(use24)"SEC" else period.format(now)
-            day=(if(bangla)dayBn else calendar).format(now)
-            date=(if(bangla)dateBn else fullDate).format(now)
+            onSecond()
             invalidate()
-            postDelayed(this,1000-ms%1000)
+            postDelayed(this,1000-System.currentTimeMillis()%1000)
         }
     }
-    fun startClock(){removeCallbacks(clockTick);clockTick.run()}
+    fun startClock(){removeCallbacks(clockTick);refreshDate();postDelayed(clockTick,1000-System.currentTimeMillis()%1000)}
     fun stopClock(){removeCallbacks(clockTick)}
     fun spokenTime()="$hour:$sec $am, $day $date"
 
